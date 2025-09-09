@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+
+# get the xdebug config
+xdebugConfigFileDisable="/usr/local/etc/php/conf.d/docker-php-ext-xdebug.ini.disabled"
+xdebugConfigFile="/usr/local/etc/php/conf.d/docker-php-ext-xdebug.ini"
+
+#re-enable xdebug
+mv "$xdebugConfigFileDisable" "$xdebugConfigFile"
+
+# test whether the ini file is restored correctly
+if [ ! -f "$xdebugConfigFile" ]; then
+    echo "Something went wrong with restoring the configfile for xdebug!"
+    exit 1
+fi
+
+#reload php.ini in php-fpm
+kill -USR2 1

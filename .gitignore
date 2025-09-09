@@ -1,0 +1,14 @@
+/.idea/
+/vendor/
+/var/cache/*
+/var/sessions/*
+!/var/cache/.gitkeep
+*.log
+*.DS_Store
+/web/bundles/
+/var/bootstrap.php.cache
+/app/config/parameters.yml
+/var/tmp/*
+/docker/mysql/data/*
+/web/bundles/app/js/contact_persons.js
+/test.json

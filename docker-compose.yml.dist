@@ -1,0 +1,35 @@
+version: "2"
+
+services:
+  mysql:
+      build: docker/mysql
+      container_name: zizoo-mysql
+      environment:
+        MYSQL_ROOT_PASSWORD: root
+        MYSQL_DATABASE: zizoo_portal
+        MYSQL_PASSWORD: root
+      user: "1000:100"
+      ports:
+        - "3306:3306"
+      volumes:
+        - ./docker/mysql/data:/var/lib/mysql
+
+  php:
+    build: docker/php
+    container_name: zizoo-php
+    environment:
+      PHP_UID: 1000
+      PHP_GID: 1000
+    expose:
+      - 9000
+    volumes:
+      # used delegated mode here on docker for mac for faster disk I/O
+      - ./:/srv/zizoo:delegated
+
+  nginx:
+    build: docker/nginx
+    container_name: zizoo-nginx
+    ports:
+      - 8080:80
+    volumes:
+      - ./:/srv/zizoo:ro
